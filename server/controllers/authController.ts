@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../../models/User';
 import { validationResult } from 'express-validator';
+import '../types'; // Extend Express Request type
 
 // Generate JWT Token
 const generateToken = (userId: string): string => {

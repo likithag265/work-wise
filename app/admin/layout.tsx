@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   FileText,
@@ -16,9 +16,14 @@ import {
   X,
   ExternalLink,
   Bell,
+  User,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 const navItems = [
   { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
@@ -35,9 +40,18 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const { user, logout } = useAuth();
+
+  // Don't wrap login page with ProtectedRoute
+  if (pathname === "/admin/login") {
+    return <>{children}</>;
+  }
 
   return (
+    <ProtectedRoute>
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Sidebar */}
       <motion.aside
@@ -120,11 +134,63 @@ export default function AdminLayout({
                 View Site
               </Button>
             </Link>
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
-                A
-              </div>
-              <span className="text-sm font-medium">Admin</span>
+            
+            {/* Profile Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                className="flex items-center gap-2 hover:bg-muted rounded-lg p-2 transition-colors"
+              >
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={user?.avatar || undefined} alt={user?.name || "Admin"} />
+                  <AvatarFallback className="bg-primary text-primary-foreground">
+                    {(user?.name || "A").charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="hidden md:block text-left">
+                  <p className="text-sm font-medium">{user?.name || "Admin"}</p>
+                  <p className="text-xs text-muted-foreground truncate max-w-[120px]">
+                    {user?.email || "admin@growwise.com"}
+                  </p>
+                </div>
+                <ChevronDown className={cn("h-4 w-4 transition-transform", isProfileOpen && "rotate-180")} />
+              </button>
+
+              <AnimatePresence>
+                {isProfileOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className="absolute right-0 mt-2 w-56 rounded-lg border bg-popover shadow-lg z-50 overflow-hidden"
+                  >
+                    <div className="p-4 border-b">
+                      <p className="font-semibold">{user?.name || "Admin"}</p>
+                      <p className="text-sm text-muted-foreground truncate">{user?.email}</p>
+                    </div>
+                    <div className="py-2">
+                      <Link
+                        href="/admin/profile"
+                        className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-muted transition-colors"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        <User className="h-4 w-4" />
+                        Profile Settings
+                      </Link>
+                      <button
+                        onClick={() => {
+                          logout();
+                          setIsProfileOpen(false);
+                        }}
+                        className="flex items-center gap-2 w-full px-4 py-2 text-sm text-destructive hover:bg-muted transition-colors"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        Logout
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </header>
@@ -133,5 +199,6 @@ export default function AdminLayout({
         <main className="flex-1 overflow-y-auto p-6">{children}</main>
       </div>
     </div>
+    </ProtectedRoute>
   );
 }

@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/contexts/ToastContext";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
+  const { login, isLoading: authLoading } = useAuth();
+  const { error } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
@@ -22,15 +24,10 @@ export default function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      // Simulate API call - replace with actual authentication
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      
-      console.log("Login attempt:", formData.email);
-      
-      // Redirect to dashboard on success
-      router.push("/admin");
-    } catch (error) {
-      console.error("Login failed:", error);
+      await login(formData.email, formData.password);
+      // Navigation is handled in auth context on success
+    } catch (err: any) {
+      error(err.message || "Login failed. Please check your credentials.");
     } finally {
       setIsLoading(false);
     }

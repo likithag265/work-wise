@@ -3,6 +3,40 @@ import { Facebook, Twitter, Instagram, Linkedin, Github } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  
+  // Social media links from environment variables or defaults
+  const socialLinks = [
+    { 
+      name: "Facebook", 
+      icon: Facebook, 
+      url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "https://facebook.com/growwiselegacy",
+      aria: "Visit our Facebook page"
+    },
+    { 
+      name: "Twitter", 
+      icon: Twitter, 
+      url: process.env.NEXT_PUBLIC_SOCIAL_TWITTER || "https://twitter.com/growwiselegacy",
+      aria: "Visit our Twitter profile"
+    },
+    { 
+      name: "Instagram", 
+      icon: Instagram, 
+      url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "https://instagram.com/growwiselegacy",
+      aria: "Follow us on Instagram"
+    },
+    { 
+      name: "LinkedIn", 
+      icon: Linkedin, 
+      url: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "https://linkedin.com/company/growwiselegacy",
+      aria: "Connect with us on LinkedIn"
+    },
+    { 
+      name: "GitHub", 
+      icon: Github, 
+      url: process.env.NEXT_PUBLIC_SOCIAL_GITHUB || "https://github.com/growwiselegacy",
+      aria: "View our GitHub repositories"
+    },
+  ];
 
   return (
     <footer className="border-t bg-background">
@@ -16,26 +50,22 @@ export default function Footer() {
               Your journey to wisdom starts here.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Facebook className="h-5 w-5" />
-                <span className="sr-only">Facebook</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Twitter className="h-5 w-5" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Instagram className="h-5 w-5" />
-                <span className="sr-only">Instagram</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </a>
+              {socialLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a 
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                    aria-label={link.aria}
+                  >
+                    <Icon className="h-5 w-5" />
+                    <span className="sr-only">{link.name}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 

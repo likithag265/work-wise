@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "server": "node --require ts-node/register server/index.ts"
+    "server": "tsx server/index.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.0.4",
@@ -25,6 +25,7 @@
     "@tiptap/pm": "^2.1.13",
     "@tiptap/react": "^2.1.13",
     "@tiptap/starter-kit": "^2.1.13",
+    "@types/multer": "^2.1.0",
     "bcryptjs": "^2.4.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
@@ -36,6 +37,7 @@
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.321.0",
     "mongoose": "^8.1.1",
+    "multer": "^2.1.1",
     "next": "16.1.6",
     "next-auth": "^4.24.5",
     "react": "19.2.3",

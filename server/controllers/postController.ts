@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import Post from '../../models/Post';
 import { validationResult } from 'express-validator';
+import '../types'; // Extend Express Request type
 
 // @desc    Get all posts (public)
 // @route   GET /api/posts

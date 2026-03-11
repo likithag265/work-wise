@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Blog Header - Dribbble Style</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Premium Sticky Header -->
+    <header class="premium-header" id="header">
+        <!-- Animated Gradient Top Border -->
+        <div class="gradient-border"></div>
+        
+        <div class="header-container">
+            <!-- Left Section: Hamburger + Logo -->
+            <div class="header-left">
+                <!-- Animated Hamburger Menu -->
+                <button class="hamburger-menu" id="hamburger" aria-label="Toggle menu">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+                
+                <!-- Blog Logo -->
+                <div class="blog-logo">
+                    <span class="logo-text">Grow Wise Legacy</span>
+                </div>
+            </div>
+            
+            <!-- Center Section: Navigation -->
+            <nav class="header-nav" id="navLinks">
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link active">Home</a></li>
+                    <li><a href="#" class="nav-link">Blog</a></li>
+                    <li><a href="#" class="nav-link">Categories</a></li>
+                    <li><a href="#" class="nav-link">About</a></li>
+                    <li><a href="#" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Right Section: Search + Theme + Login -->
+            <div class="header-right">
+                <!-- Search Bar -->
+                <div class="search-container" id="searchContainer">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput" 
+                        placeholder="Search articles..."
+                        aria-label="Search"
+                    >
+                    <button class="search-btn" id="searchBtn" aria-label="Search">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                
+                <!-- Login Button -->
+                <button class="login-btn" id="loginBtn">
+                    <span>Login</span>
+                </button>
+                
+                <!-- Profile Avatar (shown after login) -->
+                <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+                    <div class="avatar-container">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=1a1a1a&color=fff&size=128" alt="Profile" class="avatar-img">
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="/admin/profile" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="/admin/dashboard" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Dashboard
+                        </a>
+                        <a href="/admin/settings" class="dropdown-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Sliding Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sliding Sidebar Menu -->
+    <aside class="sliding-sidebar" id="slidingSidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">Grow Wise</span>
+            <button class="close-sidebar" id="closeSidebar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active">Home</a></li>
+                <li><a href="#" class="sidebar-link">Blog</a></li>
+                <li><a href="#" class="sidebar-link">Categories</a></li>
+                <li><a href="#" class="sidebar-link">About</a></li>
+                <li><a href="#" class="sidebar-link">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="login-btn sidebar-login">Login</button>
+        </div>
+    </aside>
+    
+    <!-- Demo Content to Show Scroll Effect -->
+    <main style="padding-top: 120px; padding-bottom: 100px;">
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+            <h1 style="font-size: 48px; font-weight: 700; margin-bottom: 20px; color: #1a1a1a;">Welcome to Grow Wise Legacy</h1>
+            <p style="font-size: 18px; line-height: 1.8; color: #666; margin-bottom: 40px;">
+                Scroll down to see the premium header sticky effect with glassmorphism blur background.
+                The header features smooth animations, gradient top border, and ultra-premium design inspired by Dribbble.
+            </p>
+            <div style="height: 2000px; background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 20px; margin-bottom: 40px;"></div>
+            <div style="height: 2000px; background: linear-gradient(180deg, #e9ecef 0%, #dee2e6 100%); border-radius: 20px;"></div>
+        </div>
+    </main>
+    
+    <script src="header.js"></script>
+</body>
+</html>

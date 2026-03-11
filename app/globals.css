@@ -4,6 +4,11 @@
   --background: #F8F9FA;
   --foreground: #171717;
   
+  /* Premium Header Colors */
+  --header-gradient-from: #6366f1;
+  --header-gradient-via: #a855f7;
+  --header-gradient-to: #ec4899;
+  
   /* Primary Colors */
   --primary-red: #E63946;
   --primary-green: #2A9D8F;
@@ -25,6 +30,16 @@
   --border: #E5E7EB;
   --input: #E5E7EB;
   --ring: #2A9D8F;
+}
+
+/* Dark Mode Support for Premium Header */
+.dark-mode {
+  --background: #0f172a;
+  --foreground: #f9fafb;
+  --card: #111827;
+  --border: #374151;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
 }
 
 @theme inline {

@@ -1,168 +1,132 @@
+"use client";
+
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin, Github } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-  
-  // Social media links from environment variables or defaults
-  const socialLinks = [
-    { 
-      name: "Facebook", 
-      icon: Facebook, 
-      url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "https://facebook.com/growwiselegacy",
-      aria: "Visit our Facebook page"
-    },
-    { 
-      name: "Twitter", 
-      icon: Twitter, 
-      url: process.env.NEXT_PUBLIC_SOCIAL_TWITTER || "https://twitter.com/growwiselegacy",
-      aria: "Visit our Twitter profile"
-    },
-    { 
-      name: "Instagram", 
-      icon: Instagram, 
-      url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "https://instagram.com/growwiselegacy",
-      aria: "Follow us on Instagram"
-    },
-    { 
-      name: "LinkedIn", 
-      icon: Linkedin, 
-      url: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "https://linkedin.com/company/growwiselegacy",
-      aria: "Connect with us on LinkedIn"
-    },
-    { 
-      name: "GitHub", 
-      icon: Github, 
-      url: process.env.NEXT_PUBLIC_SOCIAL_GITHUB || "https://github.com/growwiselegacy",
-      aria: "View our GitHub repositories"
-    },
-  ];
-
   return (
-    <footer className="border-t bg-background">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* About Section */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-primary">Grow Wise Legacy</h3>
-            <p className="text-sm text-muted-foreground">
-              Discover insights on personal growth, wealth, lifestyle, productivity, and tools. 
-              Your journey to wisdom starts here.
-            </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <a 
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                    aria-label={link.aria}
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span className="sr-only">{link.name}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+    <footer className="footer">
+      <div className="footer-container">
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Categories
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Categories */}
-          <div>
-            <h4 className="text-sm font-semibold mb-4">Categories</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/categories/personal-growth" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Personal Growth
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories/wealth" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Wealth
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories/lifestyle" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Lifestyle
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories/productivity" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Productivity
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories/tools" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Tools
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h4 className="text-sm font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/privacy-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms-of-service" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookie-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Cookie Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-8 pt-8 border-t text-center">
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} Grow Wise Legacy. All rights reserved.
+        {/* ABOUT */}
+        <div className="footer-col">
+          <h2 className="footer-logo">Grow Wise Legacy</h2>
+          <p className="footer-text">
+            A modern blog platform sharing insights on productivity,
+            wealth, lifestyle and personal growth.
           </p>
+
+          <div className="socials">
+            <a href="#"><Facebook size={20} /></a>
+            <a href="#"><Twitter size={20} /></a>
+            <a href="#"><Instagram size={20} /></a>
+            <a href="#"><Linkedin size={20} /></a>
+          </div>
         </div>
+
+        {/* QUICK LINKS */}
+        <div className="footer-col">
+          <h3>Quick Links</h3>
+          <Link href="/">Home  </Link><br />
+          <Link href="/blog">Blog  </Link><br />
+          <Link href="/categories">Categories  </Link><br />
+          <Link href="/about">About</Link>
+        </div>
+
+        {/* NEWSLETTER */}
+        {/* <div className="footer-col">
+          <h3>Newsletter</h3>
+          <p>Subscribe to get latest blog updates.</p>
+
+          <div className="newsletter">
+            <input placeholder="Enter email" />
+            <button>Subscribe</button>
+          </div>
+        </div> */}
+
       </div>
+
+      <div className="copyright">
+        © 2026 Grow Wise Legacy. All rights reserved.
+      </div>
+
+      <style jsx>{`
+        .footer {
+          background: #0f172a;
+          color: white;
+          padding: 60px 40px 20px;
+          margin-top: 80px;
+        }
+
+        .footer-container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+          gap: 40px;
+          max-width: 1200px;
+          margin: auto;
+        }
+
+        .footer-logo {
+          font-size: 24px;
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+
+        .footer-text {
+          color: #cbd5e1;
+          margin-bottom: 20px;
+        }
+
+        .footer-col h3 {
+          margin-bottom: 15px;
+        }
+
+        .footer-col a {
+          display: block;
+          margin-bottom: 8px;
+          color: #cbd5e1;
+          text-decoration: none;
+        }
+
+        .footer-col a:hover {
+          color: white;
+        }
+
+        .socials a {
+          margin-right: 12px;
+          background: #1e293b;
+          padding: 8px;
+          border-radius: 50%;
+          display: inline-flex;
+        }
+
+        .newsletter {
+          display: flex;
+          margin-top: 10px;
+        }
+
+        .newsletter input {
+          padding: 8px;
+          border: none;
+          outline: none;
+          flex: 1;
+        }
+
+        .newsletter button {
+          background: #6366f1;
+          border: none;
+          color: white;
+          padding: 8px 14px;
+          cursor: pointer;
+        }
+
+        .copyright {
+          text-align: center;
+          margin-top: 40px;
+          color: #94a3b8;
+          font-size: 14px;
+        }
+      `}</style>
     </footer>
   );
 }

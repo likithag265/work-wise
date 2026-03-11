@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ToastProvider } from "@/contexts/ToastContext";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,29 +18,29 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Grow Wise Legacy - Professional Blog Platform",
-  description: "Discover insights on personal growth, wealth, lifestyle, productivity, and tools. Your journey to wisdom starts here.",
-  keywords: ["blog", "personal growth", "wealth", "lifestyle", "productivity", "tools"],
-  authors: [{ name: "Grow Wise Legacy" }],
-  openGraph: {
-    title: "Grow Wise Legacy",
-    description: "Discover insights on personal growth, wealth, lifestyle, productivity, and tools.",
-    type: "website",
-  },
+  description:
+    "Discover insights on personal growth, wealth, lifestyle, productivity, and tools.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <AuthProvider>
           <ToastProvider>
+
+            <Header />
+
+            {/* ⭐ MAIN PAGE CONTENT */}
             {children}
+
+            {/* ⭐ FOOTER ALWAYS AT BOTTOM */}
+            <Footer />
+
           </ToastProvider>
         </AuthProvider>
       </body>

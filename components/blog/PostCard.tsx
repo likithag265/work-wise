@@ -44,7 +44,7 @@ export default function PostCard({
         {coverImage && (
           <div className="relative h-48 w-full overflow-hidden">
             <Image
-              src={coverImage}
+              src={coverImage.startsWith("/") ? `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"}${coverImage}` : coverImage}
               alt={title}
               fill
               className="object-cover transition-transform duration-300 hover:scale-105"

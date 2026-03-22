@@ -1,18 +1,23 @@
-import { Request, Response } from 'express';
+
 import Category from '../../models/Category';
 import Post from '../../models/Post';
 
 // @desc    Get all categories
 // @route   GET /api/categories
 // @access  Public
-export const getCategories = async (req: Request, res: Response): Promise<void> => {
+import { Request, Response } from "express";
+
+export const getCategories = async (req: Request, res: Response) => {
   try {
     const categories = await Category.find().sort({ name: 1 });
-    
-    // Get post count for each category
+
     const categoriesWithCount = await Promise.all(
       categories.map(async (category) => {
-        const postCount = await Post.countDocuments({ category: category._id, status: 'published' });
+        const postCount = await Post.countDocuments({
+          category: category._id,
+          status: "published",
+        });
+
         return {
           ...category.toObject(),
           count: postCount,
@@ -20,13 +25,17 @@ export const getCategories = async (req: Request, res: Response): Promise<void> 
       })
     );
 
-    res.json({
+    res.status(200).json({
       success: true,
       data: categoriesWithCount,
     });
+
   } catch (error) {
-    console.error('Get categories error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    console.error("Get categories error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
   }
 };
 

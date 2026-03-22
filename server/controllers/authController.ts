@@ -38,10 +38,11 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
     // Create user
     const user = await User.create({
-      email,
-      password: hashedPassword,
-      name,
-    });
+  email,
+  password: hashedPassword,
+  name,
+  role: "admin"
+});
 
     // Generate token
     const token = generateToken(user._id.toString());

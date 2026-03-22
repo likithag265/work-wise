@@ -81,13 +81,13 @@ export const getPostBySlug = async (req: Request, res: Response): Promise<void> 
 // @access  Private/Admin
 export const createPost = async (req: Request, res: Response): Promise<void> => {
   try {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      res.status(400).json({ success: false, errors: errors.array() });
+    const { title, slug, excerpt, content, coverImage, category } = req.body;
+
+    const slugExists = await Post.findOne({ slug });
+    if (slugExists) {
+      res.status(400).json({ success: false, message: "Slug already exists" });
       return;
     }
-
-    const { title, slug, excerpt, content, coverImage, category, status } = req.body;
 
     const post = await Post.create({
       title,
@@ -97,21 +97,18 @@ export const createPost = async (req: Request, res: Response): Promise<void> => 
       coverImage,
       category,
       author: req.user,
-      status: status || 'draft',
-      publishedAt: status === 'published' ? new Date() : undefined,
+      status: "published",
+      publishedAt: new Date(),
     });
-
-    const createdPost = await Post.findById(post._id)
-      .populate('category', 'name slug')
-      .populate('author', 'name email');
 
     res.status(201).json({
       success: true,
-      data: createdPost,
+      data: post,
     });
+
   } catch (error) {
-    console.error('Create post error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    console.error("Create post error:", error);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 

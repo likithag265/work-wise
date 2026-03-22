@@ -19,7 +19,7 @@ export default function HeroSection({ title, excerpt, coverImage, slug }: HeroSe
       {coverImage && (
         <div className="absolute inset-0">
           <Image
-            src={coverImage}
+            src={coverImage.startsWith("/") ? `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"}${coverImage}` : coverImage}
             alt={title}
             fill
             className="object-cover"

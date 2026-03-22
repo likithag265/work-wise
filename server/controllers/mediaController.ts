@@ -55,7 +55,7 @@ export const uploadMedia = async (req: Request, res: Response): Promise<void> =>
     const { originalname, filename, path, mimetype, size } = req.file;
 
     const media = await Media.create({
-      url: `/uploads/${filename}`,
+      url: `/uploads/media/${filename}`,
       publicId: filename,
       fileName: originalname,
       mimeType: mimetype,

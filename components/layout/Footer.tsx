@@ -1,130 +1,150 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Youtube, Twitter, Instagram, Linkedin } from "lucide-react";
+
+// Assuming we use Twitter icon for X, and we need a Pinterest icon, but lucide-react doesn't have Pinterest in older versions sometimes, let's check what's available or use a generic one if needed. Let's import what we can. Let's actually just use standard lucide icons or fallback to svg if needed. Lucide has twitter, instagram, youtube. For Pinterest we might need a custom svg or just not use one if it's missing, but let's try to import it. Lucide does not have Pinterest by default in some versions. Let's check. Actually, `lucide-react` does not have a `Pinterest` icon usually in standard bundle, but we will try. Wait, let's use a generic icon or SVG for Pinterest just in case it fails, or just omit it for a sec to test. Wait, the user specifically asked for Pinterest, Instagram, YouTube, X (Twitter).
+// I will use `LucideIcon` Twitter, Instagram, Youtube. I'll provide an SVG for Pinterest.
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-container">
-
-        {/* ABOUT */}
-        <div className="footer-col">
-          <h2 className="footer-logo">Grow Wise Legacy</h2>
-          <p className="footer-text">
-            A modern blog platform sharing insights on productivity,
-            wealth, lifestyle and personal growth.
+        
+        <div className="quote-section">
+          <p className="footer-quote">
+            "Grow deliberately. Think independently. Build your legacy wisely."
           </p>
-
-          <div className="socials">
-            <a href="#"><Facebook size={20} /></a>
-            <a href="#"><Twitter size={20} /></a>
-            <a href="#"><Instagram size={20} /></a>
-            <a href="#"><Linkedin size={20} /></a>
-          </div>
         </div>
 
-        {/* QUICK LINKS */}
-        <div className="footer-col">
-          <h3>Quick Links</h3>
-          <Link href="/">Home  </Link><br />
-          <Link href="/blog">Blog  </Link><br />
-          <Link href="/categories">Categories  </Link><br />
+        <div className="footer-links">
           <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/tools">Tools</Link>
+          <Link href="/resources">Resources</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/affiliate-disclosure">Affiliate Disclosure</Link>
+          <Link href="/contact">Contact</Link>
         </div>
 
-        {/* NEWSLETTER */}
-        {/* <div className="footer-col">
-          <h3>Newsletter</h3>
-          <p>Subscribe to get latest blog updates.</p>
+        <div className="socials">
+          {/* Pinterest Custom SVG */}
+          <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="12" y1="12" x2="12" y2="22"></line>
+              <path d="M12 22s-2-4-2-8a6 6 0 0 1 12 0c0 4-4 8-4 8"></path>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={20} /></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><Twitter size={20} /></a>
+        </div>
 
-          <div className="newsletter">
-            <input placeholder="Enter email" />
-            <button>Subscribe</button>
-          </div>
-        </div> */}
-
-      </div>
-
-      <div className="copyright">
-        © 2026 Grow Wise Legacy. All rights reserved.
+        <div className="copyright">
+          © {new Date().getFullYear()} Grow Wise Legacy. All rights reserved.
+        </div>
       </div>
 
       <style jsx>{`
         .footer {
           background: #0f172a;
           color: white;
-          padding: 60px 40px 20px;
+          padding: 60px 20px 30px;
           margin-top: 80px;
+          display: flex;
+          justify-content: center;
         }
 
         .footer-container {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-          gap: 40px;
-          max-width: 1200px;
-          margin: auto;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          max-width: 800px;
+          width: 100%;
         }
 
-        .footer-logo {
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 10px;
+        .quote-section {
+          margin-bottom: 40px;
         }
 
-        .footer-text {
-          color: #cbd5e1;
-          margin-bottom: 20px;
+        .footer-quote {
+          font-size: 20px;
+          font-weight: 500;
+          color: #f8fafc;
+          line-height: 1.5;
+          font-style: italic;
         }
 
-        .footer-col h3 {
-          margin-bottom: 15px;
+        .footer-links {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px 30px;
+          margin-bottom: 40px;
         }
 
-        .footer-col a {
-          display: block;
-          margin-bottom: 8px;
+        .footer-links a {
           color: #cbd5e1;
           text-decoration: none;
+          font-size: 15px;
+          transition: color 0.3s;
         }
 
-        .footer-col a:hover {
+        .footer-links a:hover {
           color: white;
+        }
+
+        .socials {
+          display: flex;
+          gap: 15px;
+          margin-bottom: 40px;
         }
 
         .socials a {
-          margin-right: 12px;
           background: #1e293b;
-          padding: 8px;
+          padding: 10px;
           border-radius: 50%;
           display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #cbd5e1;
+          transition: all 0.3s;
         }
 
-        .newsletter {
-          display: flex;
-          margin-top: 10px;
-        }
-
-        .newsletter input {
-          padding: 8px;
-          border: none;
-          outline: none;
-          flex: 1;
-        }
-
-        .newsletter button {
-          background: #6366f1;
-          border: none;
+        .socials a:hover {
           color: white;
-          padding: 8px 14px;
-          cursor: pointer;
+          background: #334155;
+          transform: translateY(-2px);
         }
 
         .copyright {
-          text-align: center;
-          margin-top: 40px;
-          color: #94a3b8;
+          border-top: 1px solid #1e293b;
+          padding-top: 20px;
+          width: 100%;
+          color: #64748b;
           font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+          .footer-quote {
+            font-size: 18px;
+          }
+          .footer-links {
+            flex-direction: column;
+            gap: 15px;
+          }
         }
       `}</style>
     </footer>

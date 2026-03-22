@@ -3,8 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { posts } from "../../lib/posts";
 import PostCard from "@/components/blog/PostCard";
+import { Suspense } from "react";
 
-export default function SearchPage() {
+function SearchContent() {
   const params = useSearchParams();
   const query = params.get("q") || "";
 
@@ -14,7 +15,7 @@ export default function SearchPage() {
   );
 
   return (
-    <div className="container mx-auto px-6 py-16 min-h-screen">
+    <>
       <h1 className="text-3xl font-bold mb-2">
         Search Results
       </h1>
@@ -35,10 +36,27 @@ export default function SearchPage() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {results.map((post) => (
-            <PostCard key={post.slug} {...post} />
+            <PostCard 
+              key={post.slug} 
+              title={post.title}
+              slug={post.slug}
+              excerpt={post.excerpt}
+              coverImage={post.image}
+              category={{ name: post.category, slug: post.category }}
+            />
           ))}
         </div>
       )}
+    </>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <div className="container mx-auto px-6 py-16 min-h-screen">
+      <Suspense fallback={<div>Loading search results...</div>}>
+        <SearchContent />
+      </Suspense>
     </div>
   );
 }

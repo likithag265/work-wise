@@ -9,32 +9,7 @@ import Link from "next/link";
 import { useToast } from "@/contexts/ToastContext";
 import { useRouter } from "next/navigation";
 
-const samplePosts = [
-  {
-    id: 1,
-    title: "10 Productivity Hacks That Will Transform Your Daily Routine",
-    status: "published",
-    category: "Productivity",
-    date: "Jan 15, 2024",
-    views: "2.4K",
-  },
-  {
-    id: 2,
-    title: "The Ultimate Guide to Building Wealth in Your 20s",
-    status: "published",
-    category: "Wealth",
-    date: "Jan 12, 2024",
-    views: "3.1K",
-  },
-  {
-    id: 3,
-    title: "Mindfulness Practices for a Balanced Life",
-    status: "draft",
-    category: "Lifestyle",
-    date: "Jan 10, 2024",
-    views: "-",
-  },
-];
+
 
 interface Post {
   _id: string;
@@ -44,6 +19,7 @@ interface Post {
   status: "draft" | "published";
   category?: { name: string };
   views: number;
+  coverImage?: string;
   publishedAt?: string;
   createdAt: string;
 }
@@ -160,6 +136,7 @@ export default function AdminPostsPage() {
           <table className="w-full text-sm text-left">
             <thead className="bg-muted/50 text-xs uppercase">
               <tr>
+                <th className="px-6 py-3">Image</th>
                 <th className="px-6 py-3">Title</th>
                 <th className="px-6 py-3">Status</th>
                 <th className="px-6 py-3">Category</th>
@@ -173,6 +150,17 @@ export default function AdminPostsPage() {
                   key={post._id}
                   className="border-b bg-background hover:bg-muted/50"
                 >
+                  <td className="px-6 py-4">
+                    {post.coverImage ? (
+                      <img
+                        src={post.coverImage.startsWith("/") ? `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:5000"}${post.coverImage}` : post.coverImage}
+                        alt={post.title}
+                        className="w-12 h-12 object-cover rounded-md"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 bg-muted rounded-md flex items-center justify-center text-xs text-muted-foreground text-center leading-tight">No img</div>
+                    )}
+                  </td>
                   <td className="px-6 py-4 font-medium max-w-md truncate">
                     {post.title}
                   </td>
